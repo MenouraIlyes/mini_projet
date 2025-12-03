@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ video_title }} - Video Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/player.css') }}">
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <div class="page-header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <span class="logo-text">VideoStream</span>
+            </div>
+            <a href="/" class="btn-upload-new">
+                <span>➕</span>
+                Upload New Video
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Video Player Section -->
+            <div class="player-wrapper">
+                <div class="video-container" id="videoContainer">
+                    <video id="videoPlayer"></video>
+
+                    <!-- Loading Spinner -->
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <span>Loading video...</span>
+                    </div>
+
+                    <!-- Quality selector -->
+                    <div class="quality-selector" id="qualitySelector"></div>
+
+                    <div class="controls" id="controls">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-filled" id="progressFilled"></div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="btn-control" id="playPauseBtn">▶</button>
+                            <button class="btn-control" id="rewindBtn">⏪</button>
+                            <button class="btn-control" id="forwardBtn">⏩</button>
+                            <span class="time-display">
+                                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                            </span>
+                            <div class="volume-control">
+                                <button class="btn-control" id="muteBtn">🔊</button>
+                                <div class="volume-slider" id="volumeSlider">
+                                    <div class="volume-filled" id="volumeFilled"></div>
+                                </div>
+                            </div>
+                            <button class="btn-control settings-btn" id="settingsBtn">⚙️</button>
+                            <button class="btn-control fullscreen-btn" id="fullscreenBtn">⛶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Info Section -->
+            <div class="video-info-card">
+                <div class="video-header">
+                    <h1 class="video-title">{{ video_title }}</h1>
+                    <div class="video-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">👁️</span>
+                            <span class="stat-text" id="viewCount">0 views</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">📅</span>
+                            <span class="stat-text" id="uploadDate">Just now</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">🎞️</span>
+                            <span class="stat-text" id="videoResolution">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="action-btn" id="likeBtn">
+                        <span class="action-icon">👍</span>
+                        <span>Like</span>
+                    </button>
+                    <button class="action-btn" id="shareBtn">
+                        <span class="action-icon">📤</span>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-btn" id="downloadBtn">
+                        <span class="action-icon">⬇️</span>
+                        <span>Download</span>
+                    </button>
+                    <button class="action-btn" id="saveBtn">
+                        <span class="action-icon">💾</span>
+                        <span>Save</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Description Section -->
+            <div class="description-card">
+                <h3 class="section-title">About this video</h3>
+                <p class="description-text">
+                    This video is ready to watch in multiple quality options. Use the settings button in the player to
+                    switch between different resolutions based on your connection speed.
+                </p>
+                <div class="video-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Video ID:</span>
+                        <span class="detail-value" id="videoIdDisplay">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-ready">
+                            <span class="status-dot"></span>
+                            Ready to stream
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quality Info Card -->
+            <div class="quality-info-card">
+                <h3 class="section-title">Available Qualities</h3>
+                <div class="quality-grid" id="qualityGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pass buffer_size from backend to frontend
+        const BUFFER_SIZE = parseInt('{{ buffer_size }}');
+
+    </script>
+    <script src="{{ url_for('static', filename='js/player.js') }}"></script>
+</body>
+
+</html>

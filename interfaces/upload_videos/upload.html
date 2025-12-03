@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - VideoStream</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 VideoStream</h1>
+            <p>Share your content with the world</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📤</div>
+            <h3>Drag & Drop your video here</h3>
+            <p>or click to browse • MP4, MOV, AVI, MKV, WebM •</p>
+            <input type="file" id="fileInput" name="videos" accept="video/*">
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <div class="file-details">
+                <div class="file-icon">🎬</div>
+                <div class="file-text">
+                    <h4 id="fileName">video.mp4</h4>
+                    <p id="fileSize">0 MB</p>
+                </div>
+            </div>
+
+            <!-- Configuration Options -->
+            <div class="config-section">
+                <h3 class="config-title">⚙️ Processing Configuration</h3>
+
+                <div class="form-group">
+                    <label for="hlsTime">
+                        Segment Duration (seconds)
+                        <span class="label-info">How long each video chunk should be</span>
+                    </label>
+                    <div class="slider-container">
+                        <input type="range" id="hlsTime" name="hls_time" min="2" max="60" value="10" step="1">
+                        <div class="slider-value">
+                            <span id="hlsTimeValue">10</span>s
+                        </div>
+                    </div>
+                    <div class="help-text">
+                        <span class="help-icon">💡</span>
+                        Shorter = faster seeking, but more segments. Longer = fewer segments, but slower seeking.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bufferSize">
+                        Buffer Size (segments)
+                        <span class="label-info">How many segments to keep ready</span>
+                    </label>
+                    <div class="slider-container">
+                        <input type="range" id="bufferSize" name="buffer_size" min="1" max="20" value="5" step="1">
+                        <div class="slider-value">
+                            <span id="bufferSizeValue">5</span> segments
+                        </div>
+                    </div>
+                    <div class="help-text">
+                        <span class="help-icon">💡</span>
+                        More segments = smoother playback but higher memory usage.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form id="uploadForm">
+            <div class="buttons">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="uploadBtn" disabled>Upload Video</button>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            ✓ Video uploaded successfully!
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+
+</html>
